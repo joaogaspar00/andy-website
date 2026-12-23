@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Andy — Your workbar, with Claude by your side</title>
+  <meta name="description" content="Andy is a floating workbar for Windows that brings together tasks, linked notes, calendar and terminal, with Claude working alongside you on every task. Join the waitlist." />
+  <meta name="theme-color" content="#0b090a" />
+  <meta name="color-scheme" content="dark" />
+
+  <link rel="canonical" href="https://andy.joaopsgaspar.pt/en/" />
+  <link rel="alternate" hreflang="pt" href="https://andy.joaopsgaspar.pt/" />
+  <link rel="alternate" hreflang="en" href="https://andy.joaopsgaspar.pt/en/" />
+  <link rel="alternate" hreflang="x-default" href="https://andy.joaopsgaspar.pt/en/" />
+
+  <meta property="og:title" content="Andy — Your workbar, with Claude by your side" />
+  <meta property="og:description" content="Tasks, notes, calendar, terminal and Claude — always one click away, on top of everything." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://andy.joaopsgaspar.pt/en/" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:image" content="https://andy.joaopsgaspar.pt/assets/en/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" href="../assets/andy.ico" sizes="any" />
+  <link rel="apple-touch-icon" href="../assets/andy-128.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+          },
+          colors: {
+            ink: { 950: '#0b090a', 900: '#121012', 850: '#161a1d', 800: '#1d2124', 700: '#2a2e31' },
+            paper: '#f5f3f4',
+            // Paleta da própria app (vermelho do Andy)
+            accent: { 300: '#ff9b9d', 400: '#f26b6e', 500: '#e5383b', 600: '#ba181b', 700: '#a4161a', 900: '#660708' },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body { background: #0b090a; -webkit-tap-highlight-color: transparent; }
+    .glass {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    .grid-bg {
+      background-image:
+        linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 40%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 40%, transparent 100%);
+    }
+    .text-gradient {
+      background: linear-gradient(120deg, #f5f3f4 15%, #ff9b9d 55%, #e5383b 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    /* Moldura das capturas reais da app */
+    .shot {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .7), 0 0 0 1px rgba(0, 0, 0, .4);
+      background: #0b090a;
+    }
+    @media (max-width: 640px) { .shot { border-radius: 10px; } }
+    [data-zoom] { cursor: zoom-in; }
+    [data-zoom]:focus-visible { outline: 2px solid #f26b6e; outline-offset: 4px; }
+
+    /* Ampliar uma captura (sobretudo no telemóvel, onde ficam pequenas):
+       mostra-a ao tamanho real, com scroll se não couber. */
+    #lightbox { padding: 0; border: 0; background: transparent; max-width: 100vw; max-height: 100dvh; width: 100vw; height: 100dvh; }
+    #lightbox::backdrop { background: rgba(5, 4, 5, .92); }
+    #lightbox .lb-scroll { width: 100%; height: 100%; overflow: auto; display: grid; place-items: center; padding: 56px 12px 24px; box-sizing: border-box; overscroll-behavior: contain; }
+    #lightbox img { display: block; max-width: none; height: auto; border-radius: 12px; border: 1px solid rgba(255,255,255,.12); }
+    @media (min-width: 900px) { #lightbox img { max-width: calc(100vw - 48px); max-height: calc(100dvh - 96px); width: auto !important; } }
+
+    .fade-up { animation: fadeUp .7s cubic-bezier(.2,.7,.2,1) both; }
+    .fade-up-2 { animation-delay: .1s; }
+    .fade-up-3 { animation-delay: .2s; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+    .pop-in { animation: popIn .45s cubic-bezier(.2,.9,.3,1.2) both; }
+    @keyframes popIn { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) {
+      .fade-up, .pop-in { animation: none; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+
+<body class="font-sans text-paper antialiased selection:bg-accent-500/40">
+
+  <!-- Fundo decorativo -->
+  <div aria-hidden="true" class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+    <div class="grid-bg absolute inset-0"></div>
+    <div class="absolute -top-40 left-1/2 h-[520px] w-[820px] max-w-[160vw] -translate-x-1/2 rounded-full bg-accent-600/20 blur-[120px]"></div>
+    <div class="absolute top-[55%] -right-40 h-[420px] w-[420px] rounded-full bg-accent-900/30 blur-[120px]"></div>
+  </div>
+
+  <!-- ============ HEADER ============ -->
+  <header class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-4 sm:px-6 sm:py-5">
+    <a href="./" class="flex shrink-0 items-center gap-2.5" aria-label="Andy — home">
+      <img src="../assets/andy-64.png" width="32" height="32" alt="" class="h-8 w-8 rounded-lg" />
+      <span class="text-lg font-semibold tracking-tight">Andy</span>
+    </a>
+    <div class="flex items-center gap-2 sm:gap-3">
+      <span class="hidden items-center gap-2 rounded-full border border-accent-400/30 bg-accent-500/10 px-3 py-1 text-xs font-medium text-accent-300 sm:inline-flex">
+        <span class="relative flex h-1.5 w-1.5">
+          <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent-400 opacity-75"></span>
+          <span class="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent-400"></span>
+        </span>
+        Early access
+      </span>
+      <nav aria-label="Language" class="flex rounded-full glass p-0.5 text-xs font-semibold">
+        <a href="../" hreflang="pt" lang="pt" data-lang="pt" class="rounded-full px-3 py-1.5 transition">PT</a>
+        <a href="../en/" hreflang="en" lang="en" data-lang="en" class="rounded-full px-3 py-1.5 transition">EN</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="mx-auto max-w-6xl px-4 pb-10 pt-8 text-center sm:px-6 sm:pt-20">
+      <p class="fade-up mx-auto mb-6 inline-flex items-center gap-2 rounded-full glass px-3 py-1 text-xs text-white/60">
+        <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="currentColor" aria-hidden="true"><path d="M3 5.5l7.5-1v7H3zM11.5 4.4L21 3v8.5h-9.5zM3 12.5h7.5v7L3 18.5zM11.5 12.5H21V21l-9.5-1.4z"/></svg>
+        For Windows · Built with the Claude Agent SDK
+      </p>
+
+      <h1 class="fade-up fade-up-2 mx-auto max-w-4xl text-[2.5rem] font-extrabold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">
+        All your work,<br class="hidden sm:block" />
+        <span class="text-gradient">one click away.</span>
+      </h1>
+
+      <p class="fade-up fade-up-3 mx-auto mt-6 max-w-2xl text-base leading-relaxed text-white/60 sm:text-lg">
+        Andy is a floating bar that lives next to your taskbar and brings together <strong class="font-medium text-white/85">tasks, linked notes, calendar and terminal</strong> — with <strong class="font-medium text-white/85">Claude working alongside you on every task</strong>. No app switching, no lost focus.
+      </p>
+
+      <!-- Formulário principal -->
+      <div class="fade-up fade-up-3 mx-auto mt-10 max-w-xl" data-waitlist>
+        <form class="flex flex-col gap-2 rounded-2xl glass p-2 shadow-2xl shadow-accent-900/30 sm:flex-row" novalidate>
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" class="absolute -left-[9999px] h-0 w-0 opacity-0" />
+          <label for="email-hero" class="sr-only">Your e-mail</label>
+          <input id="email-hero" name="email" type="email" inputmode="email" autocomplete="email" required
+                 placeholder="you@email.com"
+                 class="min-w-0 flex-1 rounded-xl bg-transparent px-4 py-3.5 text-base text-paper placeholder:text-white/35 outline-none focus:bg-white/[.03]" />
+          <button type="submit"
+                  class="group inline-flex items-center justify-center gap-2 rounded-xl bg-accent-500 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-accent-400 active:scale-[.98] disabled:opacity-60">
+            <span data-label>Get early access</span>
+            <svg viewBox="0 0 24 24" class="h-4 w-4 transition group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </form>
+        <p data-error class="mt-3 hidden text-sm text-rose-300" role="alert"></p>
+        <p data-trust class="mt-4 flex items-center justify-center gap-1.5 text-sm text-white/45">
+          <svg viewBox="0 0 24 24" class="hidden h-4 w-4 shrink-0 sm:block" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>
+          No spam. We only write when there is a version to install.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ PREVIEW ============ -->
+    <section id="preview" class="mx-auto max-w-6xl px-4 pb-20 sm:px-6 sm:pb-24" aria-label="Andy preview">
+      <div class="relative mx-auto max-w-[800px]">
+        <div class="absolute inset-x-10 -top-6 h-40 rounded-full bg-accent-500/25 blur-3xl" aria-hidden="true"></div>
+        <img src="../assets/en/dashboard.webp" width="800" height="650" alt="Andy's Dashboard with important tasks, upcoming events, projects and the project's git history"
+             class="shot relative" data-zoom data-w="800" fetchpriority="high" />
+      </div>
+      <p class="mt-4 text-center text-xs text-white/35 sm:hidden">Tap an image to zoom in.</p>
+    </section>
+
+    <!-- ============ WORKBAR ============ -->
+    <section id="workbar" class="mx-auto max-w-3xl px-4 pb-20 text-center sm:px-6 sm:pb-24" aria-label="Workbar">
+      <div class="relative mx-auto w-[380px] max-w-full">
+        <div class="absolute inset-x-6 top-1/2 h-16 -translate-y-1/2 rounded-full bg-accent-500/30 blur-2xl" aria-hidden="true"></div>
+        <img src="../assets/en/workbar.webp" width="380" height="40" alt="Andy's workbar, with one button per window"
+             class="relative block h-auto w-full rounded-[14px] shadow-[0_20px_40px_-10px_rgba(0,0,0,.8)]" />
+      </div>
+      <h2 class="mt-10 text-2xl font-bold tracking-tight sm:text-3xl">One bar. Everything at hand.</h2>
+      <p class="mx-auto mt-4 max-w-xl leading-relaxed text-white/60">The workbar stays on top of your other windows, docked to the taskbar, horizontal or vertical. Each button opens a window: Dashboard, Tasks, Calendar, Notes, Settings, Info, Terminal and Agents.</p>
+    </section>
+
+    <!-- ============ FUNCIONALIDADES ============ -->
+    <section id="features" class="mx-auto max-w-6xl px-4 pb-12 sm:px-6">
+      <div class="mx-auto max-w-2xl text-center">
+        <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">Less alt-tab. More work done.</h2>
+        <p class="mt-4 text-white/55">Everything you use every day, in a discreet bar that only shows up when you call it.</p>
+      </div>
+
+      <!-- Tarefas + Claude -->
+      <div class="mt-14 grid items-start gap-10 sm:mt-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)] lg:gap-12">
+        <div class="lg:pt-6">
+          <p class="font-mono text-xs uppercase tracking-widest text-accent-300">Tasks + Claude</p>
+          <h3 class="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">Every task gets its own Claude.</h3>
+          <p class="mt-4 leading-relaxed text-white/60">Say what you want and Claude works on the task's project. The conversation stays clean: what it reads, searches and changes shows up on the side, in Activity. Before it changes a file, it shows you the change and waits for your OK.</p>
+          <ul class="mt-6 space-y-3 text-sm text-white/70">
+            <li class="flex gap-3"><svg viewBox="0 0 24 24" class="mt-0.5 h-4 w-4 shrink-0 text-accent-400" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>See every change before you approve it</span></li>
+            <li class="flex gap-3"><svg viewBox="0 0 24 24" class="mt-0.5 h-4 w-4 shrink-0 text-accent-400" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Activity panel with changed files and cost</span></li>
+            <li class="flex gap-3"><svg viewBox="0 0 24 24" class="mt-0.5 h-4 w-4 shrink-0 text-accent-400" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Type while it works: your message waits in a queue, or stop it midway</span></li>
+            <li class="flex gap-3"><svg viewBox="0 0 24 24" class="mt-0.5 h-4 w-4 shrink-0 text-accent-400" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Autonomous runs in an isolated worktree, with diff, PR and merge</span></li>
+          </ul>
+          <img src="../assets/en/tasks.webp" width="380" height="600" loading="lazy" alt="Task list with project, tags, priorities and dates"
+               class="shot mt-10 hidden max-w-[300px] lg:block" data-zoom data-w="380" />
+        </div>
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="../assets/en/chat-still.webp" />
+          <img src="../assets/en/chat.webp" width="872" height="620" loading="lazy" alt="Animation: Claude reads the code, proposes a change with the diff in view and applies it once approved"
+               class="shot" data-zoom data-w="872" />
+        </picture>
+      </div>
+
+      <!-- Notas -->
+      <div class="mt-20 grid items-start gap-10 sm:mt-24 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:gap-12">
+        <div class="lg:order-2 lg:pt-6">
+          <p class="font-mono text-xs uppercase tracking-widest text-accent-300">Notes</p>
+          <h3 class="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">Notes that link to each other.</h3>
+          <p class="mt-4 leading-relaxed text-white/60">Write markdown in a visual editor, connect ideas with <span class="font-mono text-[13px] text-white/80">[[wikilinks]]</span> and organise with <span class="font-mono text-[13px] text-white/80">#tags</span>. Search across every note, accents and all, and see in the graph how everything connects.</p>
+          <ul class="mt-6 space-y-3 text-sm text-white/70">
+            <li class="flex gap-3"><svg viewBox="0 0 24 24" class="mt-0.5 h-4 w-4 shrink-0 text-accent-400" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Automatic wikilinks and backlinks</span></li>
+            <li class="flex gap-3"><svg viewBox="0 0 24 24" class="mt-0.5 h-4 w-4 shrink-0 text-accent-400" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Nested #tags, to filter in one click</span></li>
+            <li class="flex gap-3"><svg viewBox="0 0 24 24" class="mt-0.5 h-4 w-4 shrink-0 text-accent-400" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Full-text search, with snippets</span></li>
+            <li class="flex gap-3"><svg viewBox="0 0 24 24" class="mt-0.5 h-4 w-4 shrink-0 text-accent-400" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Graph of the whole vault or just the open note</span></li>
+            <li class="flex gap-3"><svg viewBox="0 0 24 24" class="mt-0.5 h-4 w-4 shrink-0 text-accent-400" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Plain markdown files on your computer</span></li>
+          </ul>
+        </div>
+        <picture class="lg:order-1">
+          <source media="(prefers-reduced-motion: reduce)" srcset="../assets/en/graph-still.webp" />
+          <img src="../assets/en/graph.webp" width="820" height="600" loading="lazy" alt="Animation: the notes graph, from local to the whole vault, with one note's links highlighted"
+               class="shot" data-zoom data-w="820" />
+        </picture>
+      </div>
+      <div class="mt-6 grid items-start gap-6 sm:grid-cols-[380fr_720fr]">
+        <picture class="mx-auto block w-full max-w-[380px]">
+          <source media="(prefers-reduced-motion: reduce)" srcset="../assets/en/notes-still.webp" />
+          <img src="../assets/en/notes.webp" width="380" height="600" loading="lazy" alt="Animation: searching notes with snippets and a tag filter"
+               class="shot" data-zoom data-w="380" />
+        </picture>
+        <img src="../assets/en/note.webp" width="720" height="520" loading="lazy" alt="Note with wikilinks in red, tags in yellow and the backlinks list"
+             class="shot" data-zoom data-w="720" />
+      </div>
+
+      <!-- Calendário -->
+      <div class="mt-20 grid items-start gap-10 sm:mt-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)] lg:gap-12">
+        <div class="lg:pt-6">
+          <p class="font-mono text-xs uppercase tracking-widest text-accent-300">Calendar</p>
+          <h3 class="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">What's next, always in sight.</h3>
+          <p class="mt-4 leading-relaxed text-white/60">A large grid with the day's agenda alongside. Click a day to see what you have and create events right there, in month, week, day or list view. The Dashboard shows you what's coming today and tomorrow as soon as you open it.</p>
+        </div>
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="../assets/en/calendar-still.webp" />
+          <img src="../assets/en/calendar.webp" width="880" height="600" loading="lazy" alt="Animation: the calendar in month view, with the chosen day's agenda on the side and the week view"
+               class="shot" data-zoom data-w="880" />
+        </picture>
+      </div>
+
+      <!-- Mais coisas -->
+      <div class="mt-20 grid gap-4 sm:mt-24 sm:grid-cols-2 lg:grid-cols-4">
+        <article class="rounded-2xl glass p-5">
+          <div class="grid h-9 w-9 place-items-center rounded-xl bg-accent-500/15 text-accent-300">
+            <svg viewBox="0 0 24 24" class="h-[18px] w-[18px]" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="9" r="2.5"/><path d="M6 8.5v7M18 11.5c0 3-4 3-10.5 5"/></svg>
+          </div>
+          <h4 class="mt-4 font-semibold">Git in view</h4>
+          <p class="mt-1.5 text-sm leading-relaxed text-white/55">Commit history as a graph, branch switching and pull requests without leaving the workbar.</p>
+        </article>
+        <article class="rounded-2xl glass p-5">
+          <div class="grid h-9 w-9 place-items-center rounded-xl bg-accent-500/15 text-accent-300">
+            <svg viewBox="0 0 24 24" class="h-[18px] w-[18px]" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17l6-5-6-5M12 19h8"/></svg>
+          </div>
+          <h4 class="mt-4 font-semibold">Terminal included</h4>
+          <p class="mt-1.5 text-sm leading-relaxed text-white/55">A built-in terminal, one click away, so you never open another window.</p>
+        </article>
+        <article class="rounded-2xl glass p-5">
+          <div class="grid h-9 w-9 place-items-center rounded-xl bg-accent-500/15 text-accent-300">
+            <svg viewBox="0 0 24 24" class="h-[18px] w-[18px]" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M12 4v4M9 13v2M15 13v2"/></svg>
+          </div>
+          <h4 class="mt-4 font-semibold">Agents and skills</h4>
+          <p class="mt-1.5 text-sm leading-relaxed text-white/55">See every installed Claude Code agent and skill in one place, global and per project.</p>
+        </article>
+        <article class="rounded-2xl glass p-5">
+          <div class="grid h-9 w-9 place-items-center rounded-xl bg-accent-500/15 text-accent-300">
+            <svg viewBox="0 0 24 24" class="h-[18px] w-[18px]" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>
+          </div>
+          <h4 class="mt-4 font-semibold">Your data stays yours</h4>
+          <p class="mt-1.5 text-sm leading-relaxed text-white/55">Tasks, events and notes are stored on your computer.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ COMO FUNCIONA ============ -->
+    <section id="how" class="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-24">
+      <div class="mx-auto max-w-2xl text-center">
+        <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">Ready in three steps</h2>
+      </div>
+      <ol class="mx-auto mt-12 grid max-w-4xl gap-8 md:grid-cols-3 md:gap-6">
+        <li class="text-center md:text-left">
+          <span class="font-mono text-sm text-accent-300">01</span>
+          <h3 class="mt-2 font-semibold">Add your projects</h3>
+          <p class="mt-2 text-sm leading-relaxed text-white/55">Point Andy at any folder on your computer, or create a new project, with git if you like.</p>
+        </li>
+        <li class="text-center md:text-left">
+          <span class="font-mono text-sm text-accent-300">02</span>
+          <h3 class="mt-2 font-semibold">The workbar stays close</h3>
+          <p class="mt-2 text-sm leading-relaxed text-white/55">It docks to the taskbar, horizontal or vertical. The Dashboard shows you what matters today.</p>
+        </li>
+        <li class="text-center md:text-left">
+          <span class="font-mono text-sm text-accent-300">03</span>
+          <h3 class="mt-2 font-semibold">Work with Claude by your side</h3>
+          <p class="mt-2 text-sm leading-relaxed text-white/55">Open a task, plan it in markdown and ask Claude for help, without leaving where you are.</p>
+        </li>
+      </ol>
+
+      <p class="mx-auto mt-12 max-w-2xl text-center text-sm text-white/45">
+        <span class="text-white/70">Coming next:</span> an infinite canvas to think freely, plugins and automations.
+      </p>
+    </section>
+
+    <!-- ============ CTA FINAL ============ -->
+    <section id="waitlist" class="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
+      <div class="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-accent-700/30 via-ink-900 to-ink-950 px-5 py-12 text-center sm:px-12 sm:py-20">
+        <div aria-hidden="true" class="absolute -top-24 left-1/2 h-64 w-[600px] max-w-[140vw] -translate-x-1/2 rounded-full bg-accent-500/25 blur-3xl"></div>
+        <div class="relative">
+          <h2 class="mx-auto max-w-2xl text-3xl font-bold tracking-tight sm:text-5xl">Be among the first to try Andy.</h2>
+          <p class="mx-auto mt-4 max-w-lg text-white/60">Leave your e-mail and we'll let you know as soon as there is a version to install.</p>
+
+          <div class="mx-auto mt-8 max-w-xl" data-waitlist>
+            <form class="flex flex-col gap-2 rounded-2xl glass p-2 sm:flex-row" novalidate>
+              <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" class="absolute -left-[9999px] h-0 w-0 opacity-0" />
+              <label for="email-cta" class="sr-only">Your e-mail</label>
+              <input id="email-cta" name="email" type="email" inputmode="email" autocomplete="email" required
+                     placeholder="you@email.com"
+                     class="min-w-0 flex-1 rounded-xl bg-transparent px-4 py-3.5 text-base text-paper placeholder:text-white/35 outline-none focus:bg-white/[.03]" />
+              <button type="submit"
+                      class="group inline-flex items-center justify-center gap-2 rounded-xl bg-accent-500 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-accent-400 active:scale-[.98] disabled:opacity-60">
+                <span data-label>Join the waitlist</span>
+                <svg viewBox="0 0 24 24" class="h-4 w-4 transition group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </button>
+            </form>
+            <p data-error class="mt-3 hidden text-sm text-rose-300" role="alert"></p>
+            <p data-trust class="mt-4 text-sm text-white/45">No spam. We only write when there is a version to install.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ RODAPÉ ============ -->
+  <footer class="border-t border-white/5 pb-[env(safe-area-inset-bottom)]">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 py-8 text-sm text-white/40 sm:flex-row sm:px-6">
+      <p class="inline-flex items-center gap-1.5">© <span data-year>2026</span> Andy. Made in Portugal
+        <svg viewBox="0 0 30 22" class="h-[22px] w-[30px] shrink-0 drop-shadow-[0_2px_3px_rgba(0,0,0,.55)]" role="img" aria-label="Flag of Portugal">
+          <defs>
+            <clipPath id="pt-wave"><path d="M1 4.5C5 1.5 9 7.5 15 4.5S25 1.5 29 4.5V17.5C25 20.5 21 14.5 15 17.5S5 20.5 1 17.5Z"/></clipPath>
+            <linearGradient id="pt-shade" x1="0" x2="1" y1="0" y2="0">
+              <stop offset="0" stop-color="#000" stop-opacity=".05"/>
+              <stop offset=".18" stop-color="#fff" stop-opacity=".22"/>
+              <stop offset=".4" stop-color="#000" stop-opacity=".16"/>
+              <stop offset=".65" stop-color="#fff" stop-opacity=".2"/>
+              <stop offset=".85" stop-color="#000" stop-opacity=".18"/>
+              <stop offset="1" stop-color="#000" stop-opacity=".08"/>
+            </linearGradient>
+            <linearGradient id="pt-gloss" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0" stop-color="#fff" stop-opacity=".28"/>
+              <stop offset=".5" stop-color="#fff" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <g clip-path="url(#pt-wave)">
+            <rect width="30" height="22" fill="#d6141f"/>
+            <rect width="12" height="22" fill="#0a7d36"/>
+            <circle cx="12" cy="11" r="4.2" fill="#ffd400"/>
+            <circle cx="12" cy="11" r="3.1" fill="#d6141f"/>
+            <path d="M10.1 8.7h3.8v3.1a1.9 1.9 0 0 1-3.8 0z" fill="#fff" stroke="#ffd400" stroke-width=".4"/>
+            <path d="M11 9.6h2v1.9h-2z" fill="#1c3f9e"/>
+            <rect width="30" height="22" fill="url(#pt-shade)"/>
+            <rect width="30" height="22" fill="url(#pt-gloss)"/>
+          </g>
+        </svg>
+      </p>
+      <nav class="flex flex-wrap justify-center gap-x-6 gap-y-2">
+        <a href="#features" class="transition hover:text-white/80">Features</a>
+        <a href="#how" class="transition hover:text-white/80">How it works</a>
+        <a href="#waitlist" class="transition hover:text-white/80">Waitlist</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Ampliar capturas -->
+  <dialog id="lightbox" aria-label="Andy preview">
+    <div class="lb-scroll" data-lb-scroll>
+      <img alt="" />
+    </div>
+    <button type="button" data-lb-close aria-label="Close"
+            class="fixed right-3 top-3 grid h-10 w-10 place-items-center rounded-full glass text-white/80 transition hover:text-white">
+      <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </dialog>
+
+  <!-- Modelo do estado de sucesso -->
+  <template id="success-template">
+    <div class="pop-in rounded-2xl border border-emerald-400/25 bg-emerald-400/[.07] p-6 text-center" role="status" aria-live="polite">
+      <div class="mx-auto grid h-11 w-11 place-items-center rounded-full bg-emerald-400/15 text-emerald-300">
+        <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>
+      </div>
+      <p class="mt-4 text-lg font-semibold" data-title></p>
+      <p class="mt-1 text-sm text-white/60" data-body></p>
+    </div>
+  </template>
+
+  <script src="../assets/site.js"></script>
+</body>
+</html>
