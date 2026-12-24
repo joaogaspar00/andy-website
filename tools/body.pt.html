@@ -1,0 +1,198 @@
+<div style="background: #0b090a; color: #f5f3f4; font-family: Inter, system-ui, sans-serif; min-height: 100vh; overflow: hidden">
+
+<!-- TOPO -->
+<header style="max-width: 1200px; margin: 0 auto; padding: 20px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+  <a href="./" aria-label="Andy" style="display: flex; align-items: center; gap: 10px; color: #f5f3f4; text-decoration: none; font-weight: 700; font-size: 18px">
+    <img src="{{root}}assets/andy-64.png" width="32" height="32" alt="" style="width: 32px; height: 32px; border-radius: 8px; display: block">Andy</a>
+  <nav aria-label="Idioma" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; font-weight: 600">
+    <a href="{{root}}" hreflang="pt" lang="pt" data-lang="pt" style="padding: 7px 12px; border-radius: 99px; text-decoration: none">PT</a>
+    <a href="{{root}}en/" hreflang="en" lang="en" data-lang="en" style="padding: 7px 12px; border-radius: 99px; text-decoration: none">EN</a>
+    <a href="#lista" style="background: #f5f3f4; color: #0b090a; padding: 9px 16px; border-radius: 99px; text-decoration: none; margin-left: 6px">Quero experimentar</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section style="max-width: 1200px; margin: 0 auto; padding: 56px 24px 0; text-align: center">
+  <p style="margin: 0 0 20px; display: inline-flex; gap: 8px; align-items: center; font-size: 13px; color: #ffb3b4; background: rgba(229,56,59,.12); border: 1px solid rgba(229,56,59,.35); padding: 6px 12px; border-radius: 99px">
+    <span style="width: 7px; height: 7px; border-radius: 50%; background: #e5383b"></span>Acesso antecipado · Windows</p>
+  <h1 style="margin: 0 auto; max-width: 900px; font-size: clamp(42px, 6.4vw, 84px); line-height: 1.02; letter-spacing: -0.035em; font-weight: 800">Planeia o teu dia. <span style="color: #f26b6e">Delega o resto.</span></h1>
+  <p style="margin: 24px auto 0; font-size: 19px; line-height: 1.55; color: #bdb6b9; max-width: 640px">O Andy junta a tua agenda, as tuas tarefas e agentes de IA que as fazem por ti. Tu decides o quê e quando. Eles fazem o trabalho, <strong style="color: #f5f3f4; font-weight: 600">e nada fica feito sem o teu OK.</strong></p>
+  <div data-waitlist id="lista" style="max-width: 500px; margin: 32px auto 0">
+<form novalidate style="margin: 0 auto; display: flex; flex-wrap: wrap; gap: 8px; max-width: 500px; padding: 6px; border-radius: 16px; background: #161314; border: 1px solid rgba(255,255,255,.1)">
+    <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0">
+    <label for="email1" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">O teu e-mail</label>
+    <input id="email1" name="email" type="email" inputmode="email" autocomplete="email" required placeholder="o.teu@email.com" style="flex: 1 1 200px; min-width: 0; background: transparent; border: 0; color: #f5f3f4; font: inherit; font-size: 16px; padding: 14px; outline: none">
+    <button type="submit" style="flex: 1 1 auto; background: #e5383b; color: #fff; border: 0; border-radius: 11px; padding: 14px 22px; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer"><span data-label>Entrar na lista de espera</span></button>
+  </form>
+<p data-error role="alert" hidden style="margin: 12px 0 0; font-size: 14px; color: #fda4af"></p>
+</div>
+  <p style="margin: 14px 0 0; font-size: 14px; color: #8f888b">Sem spam. Avisamos quando houver versão para instalar.</p>
+  <img src="{{root}}assets/{{a}}/desktop.webp" data-zoom data-w="1600" alt="O Andy no ambiente de trabalho do Windows: o Dashboard do dia, uma tarefa onde o agente preparou um plano de formação, e a workbar junto à barra de tarefas" style="display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; margin-top: 56px; border-radius: 20px; border: 1px solid rgba(255,255,255,.1); box-shadow: 0 40px 80px -30px rgba(0,0,0,.9)">
+</section>
+
+<p style="max-width: 1200px; margin: 0 auto; padding: 32px 24px 0; font-size: 15px; color: #8f888b; text-align: center">Para quem tem mais tarefas do que horas: professores, investigadores, freelancers, gestores, engenheiros…</p>
+
+<!-- NARRATIVA: TU DECIDES · O AGENTE FAZ · TU APROVAS -->
+<section id="como" style="max-width: 1200px; margin: 0 auto; padding: 140px 24px 0">
+  <h2 style="margin: 0 auto; max-width: 820px; text-align: center; font-size: clamp(32px, 4vw, 52px); letter-spacing: -0.03em; line-height: 1.08">Automatiza o dia a dia, <span style="color: #a8a1a4">sem largar o volante.</span></h2>
+
+  <div style="margin-top: 72px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+    <div style="flex: 1 1 420px; min-width: 0">
+      <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #f26b6e">01 · TU DECIDES</p>
+      <h3 style="margin: 10px 0 12px; font-size: clamp(26px, 3vw, 34px); letter-spacing: -0.02em; line-height: 1.15">O quê, para quando e com que prioridade.</h3>
+      <p style="margin: 0; color: #bdb6b9; font-size: 17px; line-height: 1.6">Organiza o trabalho em tarefas, por projeto, com data, tags e prioridade. Cada projeto é uma pasta do teu computador, e é aí que o agente vai trabalhar.</p>
+    </div>
+    <img src="{{root}}assets/{{a}}/tasks.webp" data-zoom data-w="380" loading="lazy" alt="Lista de tarefas do Andy: plano da formação, contrato do fornecedor, ficheiros digitalizados, avaliação do trimestre" style="display: block; flex: 0 1 380px; min-width: 0; width: 380px; max-width: 100%; height: auto; aspect-ratio: 380 / 600; margin: 0 auto; border-radius: 14px; border: 1px solid rgba(255,255,255,.1); box-shadow: 0 30px 60px -24px rgba(0,0,0,.9)">
+  </div>
+
+  <!-- 02 · O AGENTE FAZ -->
+  <div style="margin-top: 112px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+    <div style="flex: 1 1 320px; min-width: 0">
+      <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #f26b6e">02 · O AGENTE FAZ</p>
+      <h3 style="margin: 10px 0 12px; font-size: clamp(26px, 3vw, 34px); letter-spacing: -0.02em; line-height: 1.15">Pedes como a um colega. Ele trata do trabalho.</h3>
+      <p style="margin: 0; color: #bdb6b9; font-size: 17px; line-height: 1.6">Escreves o pedido no chat da tarefa. O agente lê os ficheiros da pasta, procura o que precisa e prepara o resultado. Tu vês cada passo, ao vivo, na Atividade.</p>
+      <div style="margin-top: 24px; display: flex; flex-direction: column; gap: 12px">
+        <p style="margin: 0; display: flex; gap: 12px; font-size: 16px; line-height: 1.5; color: #d6cfd2"><span style="color: #f26b6e">●</span>Continuas o teu dia enquanto ele trabalha</p>
+        <p style="margin: 0; display: flex; gap: 12px; font-size: 16px; line-height: 1.5; color: #d6cfd2"><span style="color: #f26b6e">●</span>Deixas a próxima mensagem em fila, ou paras a meio</p>
+        <p style="margin: 0; display: flex; gap: 12px; font-size: 16px; line-height: 1.5; color: #d6cfd2"><span style="color: #f26b6e">●</span>Sabes quanto custou cada conversa</p>
+      </div>
+    </div>
+    <img src="{{root}}assets/{{a}}/chat.webp" data-still="{{root}}assets/{{a}}/chat-still.webp" data-zoom data-w="872" loading="lazy" alt="Animação: pedes ao agente o plano da formação; ele lê as notas da reunião, procura os materiais e prepara o plano" style="display: block; flex: 2 1 560px; min-width: 0; width: 100%; height: auto; aspect-ratio: 872 / 620; border-radius: 14px; border: 1px solid rgba(255,255,255,.1); box-shadow: 0 30px 60px -24px rgba(0,0,0,.9)">
+  </div>
+
+  <!-- 03 · TU APROVAS -->
+  <div style="margin-top: 112px; display: flex; flex-wrap: wrap-reverse; gap: 48px; align-items: center">
+    <div style="flex: 2 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 14px; align-items: stretch">
+      <img src="{{root}}assets/{{a}}/approve.webp" data-zoom data-w="504" loading="lazy" alt="Pedido de autorização: o agente quer escrever plano-formacao.md e mostra o conteúdo completo, com os botões Negar e Permitir" style="display: block; width: 100%; height: auto; aspect-ratio: 756 / 242; border-radius: 14px; border: 1px solid rgba(255,255,255,.1); box-shadow: 0 30px 60px -24px rgba(0,0,0,.9)">
+      <p style="margin: 0; text-align: center; font-size: 14px; font-weight: 600; color: #6ee7b7">↓ Carregas em Permitir</p>
+      <img src="{{root}}assets/{{a}}/done.webp" data-zoom data-w="480" loading="lazy" alt="Resultado: o agente escreveu plano-formacao.md, com a manhã e a tarde organizadas por horas" style="display: block; width: 100%; height: auto; aspect-ratio: 720 / 130; border-radius: 14px; border: 1px solid rgba(255,255,255,.1); box-shadow: 0 30px 60px -24px rgba(0,0,0,.9)">
+      <img src="{{root}}assets/{{a}}/changed.webp" data-zoom data-w="339" loading="lazy" alt="Ficheiros alterados: plano-formacao.md, mais 10 linhas" style="display: block; width: 100%; max-width: 508px; height: auto; aspect-ratio: 508 / 80; margin-left: auto; border-radius: 14px; border: 1px solid rgba(255,255,255,.1); box-shadow: 0 30px 60px -24px rgba(0,0,0,.9)">
+    </div>
+    <div style="flex: 1 1 320px; min-width: 0">
+      <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #f26b6e">03 · TU APROVAS</p>
+      <h3 style="margin: 10px 0 12px; font-size: clamp(26px, 3vw, 34px); letter-spacing: -0.02em; line-height: 1.15">Nada fica feito sem o teu OK.</h3>
+      <p style="margin: 0; color: #bdb6b9; font-size: 17px; line-height: 1.6">Antes de criar ou alterar um ficheiro, ou de correr um comando, o agente mostra-te exatamente o que vai fazer e espera. Permites ou negas. A decisão é sempre tua.</p>
+      <div style="margin-top: 24px; display: flex; flex-direction: column; gap: 12px">
+        <p style="margin: 0; display: flex; gap: 12px; font-size: 16px; line-height: 1.5; color: #d6cfd2"><span style="color: #6ee7b7">✓</span>Vês o conteúdo completo antes de aprovar</p>
+        <p style="margin: 0; display: flex; gap: 12px; font-size: 16px; line-height: 1.5; color: #d6cfd2"><span style="color: #6ee7b7">✓</span>No fim, a lista do que mudou</p>
+        <p style="margin: 0; display: flex; gap: 12px; font-size: 16px; line-height: 1.5; color: #d6cfd2"><span style="color: #6ee7b7">✓</span>Em projetos com git, pode trabalhar numa cópia à parte: só juntas quando quiseres</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEMO: VÊ UM AGENTE A TRABALHAR -->
+<section id="demo" style="max-width: 1200px; margin: 0 auto; padding: 140px 24px 0">
+  <h2 style="margin: 0; text-align: center; font-size: clamp(32px, 4vw, 48px); letter-spacing: -0.03em; line-height: 1.1">Experimenta com outras tarefas.</h2>
+  <p style="margin: 16px auto 0; max-width: 620px; text-align: center; color: #a8a1a4; font-size: 17px; line-height: 1.6">Escolhe uma profissão. Tudo o que se faz com ficheiros no teu computador pode ir para um agente.</p>
+  <div data-demo-tabs role="group" aria-label="Exemplos" style="margin-top: 36px; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center"></div>
+  <div style="margin-top: 28px; display: flex; flex-wrap: wrap; gap: 20px; align-items: stretch">
+    <div style="flex: 1 1 460px; min-width: 0; min-height: 420px; background: #131012; border: 1px solid rgba(255,255,255,.1); border-radius: 20px; padding: 24px; box-sizing: border-box">
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
+        <span data-demo="title" style="font-weight: 700; font-size: 17px"></span>
+        <span data-demo="status" style="font-size: 13px; padding: 5px 10px; border-radius: 99px"></span>
+      </div>
+      <p style="margin: 6px 0 0; font-size: 13px; color: #8f888b"><span data-demo="folderLabel"></span> <span data-demo="folder" style="font-family: 'JetBrains Mono', monospace"></span></p>
+      <div style="display: flex; justify-content: flex-end; margin-top: 18px">
+        <p data-demo="prompt" style="margin: 0; max-width: 85%; background: #221e20; border-radius: 14px 14px 4px 14px; padding: 10px 14px; font-size: 15px; line-height: 1.5"></p>
+      </div>
+      <div data-demo="steps" aria-live="polite" style="margin-top: 18px; display: flex; flex-direction: column; gap: 8px"></div>
+    </div>
+    <div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+      <div data-demo="empty" style="flex: 1; min-height: 200px; border: 1px dashed rgba(255,255,255,.16); border-radius: 20px; display: grid; place-items: center; padding: 24px; text-align: center; color: #8f888b; font-size: 15px; line-height: 1.6"></div>
+      <div data-demo="ask" hidden style="background: #17130c; border: 1px solid rgba(251,191,36,.55); border-radius: 20px; padding: 22px">
+        <p style="margin: 0 0 12px; font-size: 15px; color: #e8e2e4"><span data-demo="askText"></span> <span data-demo="askObj" style="font-family: 'JetBrains Mono', monospace; color: #fff"></span></p>
+        <div data-demo="preview" style="background: #0f0c08; border-radius: 10px; padding: 14px; font-size: 14px; line-height: 1.6; color: #d6cfd2; white-space: pre-line"></div>
+        <div style="display: flex; gap: 8px; justify-content: flex-end; margin-top: 14px; flex-wrap: wrap">
+          <button type="button" data-demo="deny" style="min-height: 44px; border-radius: 10px; padding: 10px 18px; font: inherit; font-size: 15px; cursor: pointer; background: transparent; color: #d6cfd2; border: 1px solid rgba(255,255,255,.18)"></button>
+          <button type="button" data-demo="allow" style="min-height: 44px; border-radius: 10px; padding: 10px 18px; font: inherit; font-size: 15px; cursor: pointer; background: #34d399; color: #062a1c; border: 0; font-weight: 700"></button>
+        </div>
+      </div>
+      <div data-demo="done" hidden style="background: rgba(16,185,129,.08); border: 1px solid rgba(110,231,183,.4); border-radius: 20px; padding: 22px">
+        <p data-demo="doneTitle" style="margin: 0; font-size: 17px; font-weight: 700; color: #6ee7b7"></p>
+        <p data-demo="doneText" style="margin: 8px 0 16px; font-size: 15px; line-height: 1.6; color: #d6cfd2"></p>
+        <button type="button" data-demo="replay" style="min-height: 44px; border-radius: 10px; padding: 10px 18px; font: inherit; font-size: 15px; cursor: pointer; background: transparent; color: #f5f3f4; border: 1px solid rgba(255,255,255,.2)"></button>
+      </div>
+      <p style="margin: 0; font-size: 13px; color: #8f888b; line-height: 1.5">Enquanto trabalha, podes escrever a próxima mensagem (fica em fila) ou pará-lo a meio.</p>
+    </div>
+  </div>
+</section>
+
+<!-- O TEU DIA NUM SÓ SÍTIO -->
+<section style="max-width: 1200px; margin: 0 auto; padding: 140px 24px 0">
+  <h2 style="margin: 0 auto; max-width: 820px; text-align: center; font-size: clamp(32px, 4vw, 52px); letter-spacing: -0.03em; line-height: 1.08">E o resto do dia, <span style="color: #a8a1a4">sempre à mão.</span></h2>
+  <p style="margin: 16px auto 0; max-width: 640px; text-align: center; color: #a8a1a4; font-size: 17px; line-height: 1.6">O Andy vive numa barra junto à barra de tarefas do Windows, por cima de tudo. Um clique abre a janela certa.</p>
+
+  <div style="margin-top: 72px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+    <div style="flex: 1 1 340px; min-width: 0">
+      <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #f26b6e">CALENDÁRIO</p>
+      <h3 style="margin: 10px 0 12px; font-size: clamp(24px, 2.6vw, 30px); letter-spacing: -0.02em; line-height: 1.2">O que vem a seguir, sempre à vista.</h3>
+      <p style="margin: 0; color: #bdb6b9; font-size: 16px; line-height: 1.6">Mês, semana, dia ou lista, com a agenda do dia escolhido ao lado. O Dashboard mostra-te logo o que é para hoje e amanhã.</p>
+    </div>
+    <img src="{{root}}assets/{{a}}/calendar.webp" data-still="{{root}}assets/{{a}}/calendar-still.webp" data-zoom data-w="880" loading="lazy" alt="Animação: o calendário em vista de mês, com a agenda do dia ao lado, e a vista de semana" style="display: block; flex: 2 1 560px; min-width: 0; width: 100%; height: auto; aspect-ratio: 880 / 600; border-radius: 16px; border: 1px solid rgba(255,255,255,.1); box-shadow: 0 30px 60px -24px rgba(0,0,0,.9)">
+  </div>
+
+  <div style="margin-top: 96px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+    <img src="{{root}}assets/{{a}}/graph.webp" data-still="{{root}}assets/{{a}}/graph-still.webp" data-zoom data-w="820" loading="lazy" alt="Animação: o grafo das notas, com as ligações de uma nota em destaque" style="display: block; flex: 2 1 560px; min-width: 0; width: 100%; height: auto; aspect-ratio: 820 / 600; border-radius: 16px; border: 1px solid rgba(255,255,255,.1); box-shadow: 0 30px 60px -24px rgba(0,0,0,.9)">
+    <div style="flex: 1 1 340px; min-width: 0">
+      <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #f26b6e">NOTAS</p>
+      <h3 style="margin: 10px 0 12px; font-size: clamp(24px, 2.6vw, 30px); letter-spacing: -0.02em; line-height: 1.2">Notas que se ligam entre si.</h3>
+      <p style="margin: 0; color: #bdb6b9; font-size: 16px; line-height: 1.6">Escreve em markdown, liga ideias com [[ligações]] e organiza com #tags. Procura em tudo, mesmo sem acentos, e vê no grafo como as ideias se ligam.</p>
+    </div>
+  </div>
+  <div style="margin-top: 24px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+    <img src="{{root}}assets/{{a}}/notes.webp" data-still="{{root}}assets/{{a}}/notes-still.webp" data-zoom data-w="380" loading="lazy" alt="Animação: pesquisa nas notas, a escrever formacao sem acentos, e filtro por tag" style="display: block; flex: 1 1 300px; min-width: 0; width: 100%; max-width: 380px; height: auto; aspect-ratio: 380 / 600; margin: 0 auto; border-radius: 16px; border: 1px solid rgba(255,255,255,.1)">
+    <img src="{{root}}assets/{{a}}/note.webp" data-zoom data-w="720" loading="lazy" alt="A nota Plano da formação, com ligações a vermelho, tags a amarelo e a lista de backlinks" style="display: block; flex: 2 1 480px; min-width: 0; width: 100%; height: auto; aspect-ratio: 720 / 520; border-radius: 16px; border: 1px solid rgba(255,255,255,.1)">
+  </div>
+  <p style="margin: 40px 0 0; text-align: center; font-size: 15px; color: #8f888b">Tarefas, eventos e notas ficam guardados no teu computador. E para quem programa: worktrees isoladas, diff, PR e merge, com git e terminal integrados.</p>
+</section>
+
+<!-- CTA FINAL -->
+<section style="max-width: 1200px; margin: 0 auto; padding: 140px 24px 0">
+  <div style="background: #1a0b0c; border: 1px solid rgba(229,56,59,.35); border-radius: 28px; padding: clamp(40px, 6vw, 80px) 24px; text-align: center">
+    <h2 style="margin: 0 auto; max-width: 760px; font-size: clamp(34px, 5vw, 60px); letter-spacing: -0.035em; line-height: 1.05">Qual é a primeira tarefa que passavas a um agente?</h2>
+    <p style="margin: 20px auto 0; max-width: 520px; color: #bdb6b9; font-size: 17px; line-height: 1.6">Entra na lista de espera e és dos primeiros a instalar o Andy.</p>
+    <div data-waitlist style="max-width: 500px; margin: 32px auto 0">
+<form novalidate style="margin: 0 auto; display: flex; flex-wrap: wrap; gap: 8px; max-width: 500px; padding: 6px; border-radius: 16px; background: #0b090a; border: 1px solid rgba(255,255,255,.12)">
+      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0">
+    <label for="email2" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">O teu e-mail</label>
+      <input id="email2" name="email" type="email" inputmode="email" autocomplete="email" required placeholder="o.teu@email.com" style="flex: 1 1 200px; min-width: 0; background: transparent; border: 0; color: #f5f3f4; font: inherit; font-size: 16px; padding: 14px; outline: none">
+      <button type="submit" style="flex: 1 1 auto; background: #e5383b; color: #fff; border: 0; border-radius: 11px; padding: 14px 22px; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer"><span data-label>Quero experimentar</span></button>
+    </form>
+<p data-error role="alert" hidden style="margin: 12px 0 0; font-size: 14px; color: #fda4af"></p>
+</div>
+  </div>
+</section>
+
+<footer style="max-width: 1200px; margin: 0 auto; padding: 56px 24px 40px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; font-size: 14px; color: #8f888b">
+  <span style="display: inline-flex; align-items: center; gap: 8px">© <span data-year>2026</span> Andy · Feito em Portugal
+<svg viewBox="0 0 30 22" width="30" height="22" style="flex-shrink: 0; filter: drop-shadow(0 2px 3px rgba(0,0,0,.55))" role="img" aria-label="Bandeira de Portugal">
+          <defs>
+            <clipPath id="pt-wave"><path d="M1 4.5C5 1.5 9 7.5 15 4.5S25 1.5 29 4.5V17.5C25 20.5 21 14.5 15 17.5S5 20.5 1 17.5Z"/></clipPath>
+            <linearGradient id="pt-shade" x1="0" x2="1" y1="0" y2="0">
+              <stop offset="0" stop-color="#000" stop-opacity=".05"/>
+              <stop offset=".18" stop-color="#fff" stop-opacity=".22"/>
+              <stop offset=".4" stop-color="#000" stop-opacity=".16"/>
+              <stop offset=".65" stop-color="#fff" stop-opacity=".2"/>
+              <stop offset=".85" stop-color="#000" stop-opacity=".18"/>
+              <stop offset="1" stop-color="#000" stop-opacity=".08"/>
+            </linearGradient>
+            <linearGradient id="pt-gloss" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0" stop-color="#fff" stop-opacity=".28"/>
+              <stop offset=".5" stop-color="#fff" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <g clip-path="url(#pt-wave)">
+            <rect width="30" height="22" fill="#d6141f"/>
+            <rect width="12" height="22" fill="#0a7d36"/>
+            <circle cx="12" cy="11" r="4.2" fill="#ffd400"/>
+            <circle cx="12" cy="11" r="3.1" fill="#d6141f"/>
+            <path d="M10.1 8.7h3.8v3.1a1.9 1.9 0 0 1-3.8 0z" fill="#fff" stroke="#ffd400" stroke-width=".4"/>
+            <path d="M11 9.6h2v1.9h-2z" fill="#1c3f9e"/>
+            <rect width="30" height="22" fill="url(#pt-shade)"/>
+            <rect width="30" height="22" fill="url(#pt-gloss)"/>
+          </g>
+        </svg></span>
+  <nav style="display: flex; flex-wrap: wrap; gap: 8px 20px"><a href="#como" style="color: inherit">Como funciona</a><a href="#demo" style="color: inherit">Experimenta</a><a href="#lista" style="color: inherit">Lista de espera</a></nav>
+</footer>
+</div>
