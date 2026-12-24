@@ -1,18 +1,35 @@
-# Gera index.html (PT) e en/index.html (EN) a partir de tools/body.pt.html.
-# Para mudar um texto: muda-o em body.pt.html e, se tiver tradução, em EN abaixo.
+# Gera as páginas PT e EN a partir dos modelos em português desta pasta:
+#   home.pt.html      -> index.html, en/index.html
+#   waitlist.pt.html  -> lista/index.html, en/waitlist/index.html
+#   partials.*.html   -> topo e rodapé, comuns a todas
+# Para mudar um texto: muda-o no modelo e, se tiver tradução, em EN abaixo.
 # Uso: python tools/build.py
 import io, os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-BODY = io.open(os.path.join(ROOT, 'tools', 'body.pt.html'), encoding='utf8').read()
+def tpl(name):
+    return io.open(os.path.join(ROOT, 'tools', name), encoding='utf8').read()
+
+
+HEADER, FOOTER = tpl('partials.header.html'), tpl('partials.footer.html')
+
+# Caminho de cada página, a partir da raiz do site, em cada língua.
+PAGES = {
+    'home': {'pt': '', 'en': 'en/'},
+    'waitlist': {'pt': 'lista/', 'en': 'en/waitlist/'},
+}
 SITE = 'https://andy.joaopsgaspar.pt/'
 
 META = {
-    'pt': dict(lang='pt-PT', root='', url=SITE, locale='pt_PT',
+    'pt': dict(lang='pt-PT', locale='pt_PT',
+               wl_title='Lista de espera — Andy',
+               wl_desc='Entra na lista de espera do Andy e és dos primeiros a instalar. Sem spam: avisamos quando houver versão para o Windows.',
                title='Andy — Planeia o teu dia. Delega o resto.',
                desc='O Andy junta a tua agenda, as tuas tarefas e agentes de IA que as fazem por ti, no Windows. Tu decides o quê e quando, e nada fica feito sem o teu OK.',
                lb='Imagem ampliada', close='Fechar'),
-    'en': dict(lang='en', root='../', url=SITE + 'en/', locale='en_US',
+    'en': dict(lang='en', locale='en_US',
+               wl_title='Waitlist — Andy',
+               wl_desc="Join the Andy waitlist and be among the first to install it. No spam: we'll let you know when there's a version for Windows.",
                title='Andy — Plan your day. Delegate the rest.',
                desc='Andy brings together your calendar, your tasks and AI agents that do them for you, on Windows. You decide what and when, and nothing gets done without your OK.',
                lb='Enlarged image', close='Close'),
@@ -99,7 +116,19 @@ EN = [
     ('Como funciona', 'How it works'),
     ('Experimenta', 'Try it'),
     ('Lista de espera', 'Waitlist'),
+    ('Ver como funciona', 'See how it works'),
+    ('Entra na lista de espera.', 'Join the waitlist.'),
+    ('Deixa o teu e-mail e és dos primeiros a instalar o Andy.', 'Leave your e-mail and be among the first to install Andy.'),
+    ('O QUE ACONTECE A SEGUIR', 'WHAT HAPPENS NEXT'),
+    ('Deixas o teu e-mail', 'You leave your e-mail'),
+    ('Só precisamos disto. Nada de contas nem palavras-passe.', 'That is all we need. No accounts, no passwords.'),
+    ('Avisamos-te', 'We let you know'),
+    ('Recebes um e-mail quando houver versão para instalar.', "You get an e-mail when there's a version to install."),
+    ('Instalas e delegas', 'Install and delegate'),
+    ('Planeias o dia no Windows e passas o resto aos agentes.', 'Plan your day on Windows and hand the rest to the agents.'),
+    ('← Voltar ao início', '← Back to home'),
 ]
+USED = set()
 
 # Na página PT: na primeira visita, um browser que não aceita português vai para /en/.
 # Depois de escolher no seletor PT/EN (guardado em andy.lang) a escolha manda sempre.
@@ -109,41 +138,56 @@ REDIRECT = '''  <script>
       if (/bot|crawl|spider|slurp|preview/i.test(navigator.userAgent)) return;
       var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
       for (var i = 0; i < langs.length; i++) if (/^pt\\b/i.test(langs[i])) return;
-      location.replace('en/' + location.hash);
+      location.replace('{target}' + location.hash);
     })();
   </script>
 '''
 
 
-def page(lang):
+def rel(frm, to):
+    # caminho relativo entre duas páginas (ambas pastas a partir da raiz)
+    return '../' * frm.count('/') + to
+
+
+def page(kind, lang):
     m = META[lang]
-    body = BODY
+    here = PAGES[kind][lang]
+    r = rel(here, '')
+    body = HEADER + tpl(kind + '.pt.html') + FOOTER
     if lang == 'en':
         for pt, en in sorted(EN, key=lambda p: -len(p[0])):
-            assert pt in body, 'texto PT não encontrado: ' + pt
-            body = body.replace(pt, en)
+            if pt in body:
+                USED.add(pt)
+                body = body.replace(pt, en)
         text = re.sub(r'<[^>]+>', ' ', body)
         left = re.findall(r'[^\s]*[ãõçáéíóúâêôà][^\s]*', text)
-        assert not left, 'ficou português na página EN: %s' % left[:10]
-    body = body.replace('{{root}}', m['root']).replace('{{a}}', lang)
-    r = m['root']
+        assert not left, 'ficou português na página EN (%s): %s' % (kind, left[:10])
+    for k, v in (('{{root}}', r), ('{{home}}', rel(here, PAGES['home'][lang]) or './'),
+                 ('{{wl}}', rel(here, PAGES['waitlist'][lang])),
+                 ('{{pt}}', rel(here, PAGES[kind]['pt']) or './'), ('{{en}}', rel(here, PAGES[kind]['en']) or './'),
+                 ('{{a}}', lang)):
+        body = body.replace(k, v)
+    assert '{{' not in body
+    title, desc = (m['title'], m['desc']) if kind == 'home' else (m['wl_title'], m['wl_desc'])
+    url = SITE + here
+    redirect = REDIRECT.replace('{target}', rel(here, PAGES[kind]['en'])) if lang == 'pt' else ''
     return f'''<!doctype html>
 <html lang="{m['lang']}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>{m['title']}</title>
-  <meta name="description" content="{m['desc']}">
+  <title>{title}</title>
+  <meta name="description" content="{desc}">
   <meta name="theme-color" content="#0b090a">
   <meta name="color-scheme" content="dark">
-{REDIRECT if lang == 'pt' else ''}  <link rel="canonical" href="{m['url']}">
-  <link rel="alternate" hreflang="pt" href="{SITE}">
-  <link rel="alternate" hreflang="en" href="{SITE}en/">
-  <link rel="alternate" hreflang="x-default" href="{SITE}en/">
-  <meta property="og:title" content="{m['title']}">
-  <meta property="og:description" content="{m['desc']}">
+{redirect}  <link rel="canonical" href="{url}">
+  <link rel="alternate" hreflang="pt" href="{SITE}{PAGES[kind]['pt']}">
+  <link rel="alternate" hreflang="en" href="{SITE}{PAGES[kind]['en']}">
+  <link rel="alternate" hreflang="x-default" href="{SITE}{PAGES[kind]['en']}">
+  <meta property="og:title" content="{title}">
+  <meta property="og:description" content="{desc}">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="{m['url']}">
+  <meta property="og:url" content="{url}">
   <meta property="og:locale" content="{m['locale']}">
   <meta property="og:image" content="{SITE}assets/{lang}/og.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -172,8 +216,12 @@ def page(lang):
 '''
 
 
-for lang, path in (('pt', 'index.html'), ('en', os.path.join('en', 'index.html'))):
-    out = os.path.join(ROOT, path)
-    os.makedirs(os.path.dirname(out), exist_ok=True)
-    io.open(out, 'w', encoding='utf8', newline='\n').write(page(lang))
-    print('escrito', path)
+for kind, paths in PAGES.items():
+    for lang, here in paths.items():
+        out = os.path.join(ROOT, here, 'index.html')
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        io.open(out, 'w', encoding='utf8', newline='\n').write(page(kind, lang))
+        print('escrito', here + 'index.html')
+
+unused = [pt for pt, _ in EN if pt not in USED]
+assert not unused, 'traduções sem texto PT correspondente: %s' % unused
